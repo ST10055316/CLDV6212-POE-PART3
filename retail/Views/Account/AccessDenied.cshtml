@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-exclamation-triangle"></i> Access Denied
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <i class="fas fa-lock fa-5x text-danger mb-3"></i>
+                    <h4>You don't have permission to access this page.</h4>
+                </div>
+
+                <p class="text-muted mb-4">
+                    If you believe this is an error, please contact your system administrator
+                    or try logging in with a different account.
+                </p>
+
+                <div class="d-grid gap-2 d-md-block">
+                    <a asp-action="Login" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login with Different Account
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

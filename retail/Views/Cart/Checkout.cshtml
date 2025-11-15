@@ -1,0 +1,52 @@
+﻿@model ABCRetailers.Models.Order
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container">
+    <h2><i class="fas fa-shopping-cart"></i> Checkout</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Checkout" method="post">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Shipping Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="ShippingAddress" class="form-label">Shipping Address</label>
+                            <textarea asp-for="ShippingAddress" class="form-control" rows="4" required></textarea>
+                            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-credit-card"></i> Place Order - @ViewBag.CartTotal.ToString("C")
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">Back to Cart</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    <p class="h4 text-success text-center">Total: @ViewBag.CartTotal.ToString("C")</p>
+                    <p class="text-muted text-center">Your order will be processed immediately after checkout.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

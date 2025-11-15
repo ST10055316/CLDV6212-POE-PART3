@@ -1,0 +1,74 @@
+[
+  {
+    "productId": 0,
+    "name": "Laptop",
+    "description": "High-performance laptop with 16GB RAM and 512GB SSD",
+    "price": 999.99,
+    "stockQuantity": 10,
+    "imageUrl": null
+  },
+  {
+    "productId": 0,
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse with long battery life",
+    "price": 29.99,
+    "stockQuantity": 50,
+    "imageUrl": null
+  },
+  {
+    "productId": 1,
+    "name": "nike",
+    "description": "shoes",
+    "price": 266,
+    "stockQuantity": 12,
+    "imageUrl": ""
+  },
+  {
+    "productId": 2,
+    "name": "ps",
+    "description": "gaming",
+    "price": 333,
+    "stockQuantity": 33,
+    "imageUrl": ""
+  },
+  {
+    "productId": 3,
+    "name": "fridge",
+    "description": "cooler",
+    "price": 555,
+    "stockQuantity": 54,
+    "imageUrl": ""
+  },
+  {
+    "productId": 4,
+    "name": "jbl",
+    "description": "Speaker",
+    "price": 2555,
+    "stockQuantity": 27,
+    "imageUrl": ""
+  },
+  {
+    "productId": 5,
+    "name": "printer",
+    "description": "machine",
+    "price": 277,
+    "stockQuantity": 63,
+    "imageUrl": ""
+  },
+  {
+    "productId": 6,
+    "name": "mercedes",
+    "description": "car",
+    "price": 2000,
+    "stockQuantity": 5,
+    "imageUrl": ""
+  },
+  {
+    "productId": 7,
+    "name": "Iphone13",
+    "description": "phone",
+    "price": 13313,
+    "stockQuantity": 45,
+    "imageUrl": ""
+  }
+]

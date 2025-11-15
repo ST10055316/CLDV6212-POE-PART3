@@ -1,0 +1,26 @@
+[
+  {
+    "customerId": "1",
+    "name": "John",
+    "surname": "Doe",
+    "username": "johndoe",
+    "email": "john.doe@email.com",
+    "phone": "",
+    "shippingAddress": "123 Main St, City, State",
+    "createdAt": "2025-11-15T10:55:16.0741698Z",
+    "fullName": "John Doe"
+  },
+  {
+    "customerId": "2",
+    "name": "Jane",
+    "surname": "Smith",
+    "username": "janesmith",
+    "email": "jane.smith@email.com",
+    "phone": "",
+    "shippingAddress": "456 Oak Ave, City, State",
+    "createdAt": "2025-11-15T10:55:16.0768444Z",
+    "fullName": "Jane Smith"
+  },
+  null,
+  null
+]

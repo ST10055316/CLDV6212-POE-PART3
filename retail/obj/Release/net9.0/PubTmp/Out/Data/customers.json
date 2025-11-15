@@ -1,0 +1,20 @@
+[
+  {
+    "CustomerId": "3",
+    "Name": "Mhlengi",
+    "Surname": "Penwell",
+    "Username": "pennys",
+    "Email": "pen25@gmail.com",
+    "ShippingAddress": "885 JOMO STREET\r\nTEMBISA",
+    "FullName": "Mhlengi Penwell"
+  },
+  {
+    "CustomerId": "4",
+    "Name": "Muvhumbi",
+    "Surname": "MOTSEO",
+    "Username": "Hooks",
+    "Email": "muvhumbimotseo25@gmail.com",
+    "ShippingAddress": "885 HAZEL STREET\r\nEBONY PARK",
+    "FullName": "Muvhumbi MOTSEO"
+  }
+]

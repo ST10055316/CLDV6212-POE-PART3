@@ -1,0 +1,18 @@
+[
+  {
+    "ProductId": "1",
+    "ProductName": "Laptop",
+    "Description": "High-performance laptop",
+    "Price": 99999,
+    "StockAvailable": 10,
+    "ImageUrl": "/images/laptop.jpg"
+  },
+  {
+    "ProductId": "2",
+    "ProductName": "nike",
+    "Description": "shoe",
+    "Price": 2000,
+    "StockAvailable": 24,
+    "ImageUrl": ""
+  }
+]

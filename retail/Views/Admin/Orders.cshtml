@@ -1,0 +1,114 @@
+﻿@model IEnumerable<ABCRetailers.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container">
+    <h2><i class="fas fa-shopping-cart"></i> Manage Orders</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Order Date</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.ProductId</td>
+                        <td>@order.Username?</td>
+                        <td>@order.OrderDate.ToString("MM/dd/yyyy")</td>
+                        <td>@order.TotalPrice.ToString("C")</td>
+                        <td>
+                            <span class="badge @(order.Status == "PROCESSED" ? "bg-success" :
+                                                                                  order.Status == "Submitted" ? "bg-warning" :
+                                                                                  order.Status == "Cancelled" ? "bg-danger" : "bg-secondary")">
+                            @order.Status
+                        </span>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <a asp-action="Details" asp-controller="Order" asp-route-id="@order.ProductId"
+                               class="btn btn-sm btn-info">View</a>
+
+                                <!-- Process Order Button -->
+                            @if (order.Status == "Submitted")
+                                {
+                                    <form asp-action="ProcessOrder" method="post" class="d-inline">
+                                        <input type="hidden" name="orderId" value="@order.ProductId" />
+                                        <button type="submit" class="btn btn-sm btn-success"
+                                                onclick="return confirm('Process order #@order.ProductId?')">
+                                            Process
+                                        </button>
+                                    </form>
+                                }
+
+                                <!-- Status Update Dropdown -->
+                                <div class="dropdown d-inline">
+                                    <button class="btn btn-sm btn-warning dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown">
+                                        Update Status
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                                <input type="hidden" name="orderId" value="@order.ProductId" />
+                                                <button type="submit" name="status" value="Submitted"
+                                                        class="dropdown-item">
+                                                    Submitted
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                                <input type="hidden" name="orderId" value="@order.ProductId" />
+                                                <button type="submit" name="status" value="PROCESSED"
+                                                        class="dropdown-item">
+                                                    Processed
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                                <input type="hidden" name="orderId" value="@order.ProductId" />
+                                                <button type="submit" name="status" value="Completed"
+                                                        class="dropdown-item">
+                                                    Completed
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                                <input type="hidden" name="orderId" value="@order.ProductId" />
+                                                <button type="submit" name="status" value="Cancelled"
+                                                        class="dropdown-item">
+                                                    Cancelled
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
